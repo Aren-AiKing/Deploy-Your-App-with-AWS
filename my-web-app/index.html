@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Գիտելիքը սկսվում է հարցից</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#" aria-label="Գլխավոր էջ">
+        <span class="wordmark-mark" aria-hidden="true">՞</span>
+        <span>ՀԱՐՑ ՈՒ ՊԱՏԱՍԽԱՆ</span>
+      </a>
+      <button id="theme-btn" class="theme-btn" type="button" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">Մութ ռեժիմ</span>
+      </button>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">ՀԵՏԱՔՐՔՐԱՍԻՐՈՒԹՅՈՒՆԸ ՍԿՍՎՈՒՄ Է ՓՈՔՐԻՑ</p>
+      <h1 id="title">Գիտելիքը սկսվում է հարցից<span class="title-period">.</span></h1>
+      <p class="hero-copy">Ընտրիր թեման, պատասխանիր հինգ հարցի ու տես՝ ուր կհասնես։</p>
+      <div class="scoreboard" aria-label="Արդյունքներ">
+        <div class="score-item">
+          <span class="score-label">Այս փուլը</span>
+          <strong id="score">0</strong>
+        </div>
+        <span class="score-divider" aria-hidden="true"></span>
+        <div class="score-item">
+          <span class="score-label">Լավագույնը</span>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="start-screen" class="panel start-panel" aria-labelledby="start-heading">
+      <div class="section-heading">
+        <span class="step-number">01</span>
+        <div>
+          <p class="section-kicker">ՔՈ ՀԵՐԹՆ Է</p>
+          <h2 id="start-heading">Ի՞նչն է քեզ հետաքրքրում</h2>
+        </div>
+      </div>
+
+      <div id="topic-list" class="topic-grid" aria-label="Ընտրիր վիկտորինայի թեման">
+        <button class="topic-card" type="button" data-topic="geography" aria-pressed="false">
+          <span class="topic-icon" aria-hidden="true">⌖</span>
+          <span class="topic-name">Աշխարհագրություն</span>
+          <span class="topic-note">Երկրներ ու վայրեր</span>
+        </button>
+        <button class="topic-card" type="button" data-topic="the Solar System and space" aria-pressed="false">
+          <span class="topic-icon" aria-hidden="true">✳</span>
+          <span class="topic-name">Տիեզերք</span>
+          <span class="topic-note">Մոլորակներ ու աստղեր</span>
+        </button>
+        <button class="topic-card" type="button" data-topic="world history" aria-pressed="false">
+          <span class="topic-icon" aria-hidden="true">◷</span>
+          <span class="topic-name">Պատմություն</span>
+          <span class="topic-note">Անցյալի պատմություններ</span>
+        </button>
+        <button class="topic-card" type="button" data-topic="animals and the natural world" aria-pressed="false">
+          <span class="topic-icon" aria-hidden="true">❋</span>
+          <span class="topic-name">Բնություն</span>
+          <span class="topic-note">Կենդանիներ ու բույսեր</span>
+        </button>
+        <button class="topic-card" type="button" data-topic="everyday science" aria-pressed="false">
+          <span class="topic-icon" aria-hidden="true">⌁</span>
+          <span class="topic-name">Գիտություն</span>
+          <span class="topic-note">Ինչպե՞ս է աշխատում աշխարհը</span>
+        </button>
+        <button class="topic-card" type="button" data-topic="art, music and culture" aria-pressed="false">
+          <span class="topic-icon" aria-hidden="true">✳</span>
+          <span class="topic-name">Արվեստ ու մշակույթ</span>
+          <span class="topic-note">Մարդկանց ստեղծածը</span>
+        </button>
+      </div>
+
+      <form id="name-form" class="start-form">
+        <label for="name-input">Ինչպե՞ս դիմենք քեզ <span>(պարտադիր չէ)</span></label>
+        <input id="name-input" type="text" placeholder="Քո անունը" autocomplete="given-name">
+        <button id="start-btn" class="primary-btn" type="submit" disabled>
+          Սկսել վիկտորինան <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p id="start-error" class="error-message hidden" role="alert"></p>
+    </section>
+
+    <section id="quiz-screen" class="panel quiz-panel hidden" aria-live="polite">
+      <div class="quiz-topline">
+        <p id="progress" class="progress-label"></p>
+        <span id="quiz-topic" class="quiz-topic"></span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <h2 id="question"></h2>
+      <div id="answers" class="answers"></div>
+      <button id="next-btn" class="primary-btn next-btn hidden" type="button"></button>
+      <p id="loading-message" class="loading-message hidden" role="status">
+        <span class="loading-dot" aria-hidden="true"></span>
+        Հարցերը պատրաստվում են․ մի պահից կսկսենք։
+      </p>
+    </section>
+
+    <section id="result-screen" class="panel result-panel hidden" aria-live="polite">
+      <span class="result-stamp" aria-hidden="true">✳</span>
+      <p class="section-kicker">ՓՈՒԼՆ ԱՎԱՐՏՎԱԾ Է</p>
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <button id="restart-btn" class="primary-btn" type="button">
+        Ընտրել մեկ այլ թեմա <span aria-hidden="true">→</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Մի փոքրիկ վիկտորինա՝ մեծ հետաքրքրասիրության համար։</p>
+  </footer>
+</body>
+</html>
