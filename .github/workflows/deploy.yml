@@ -13,11 +13,21 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Check SSH key secret
+        env:
+          KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "EC2_SSH_KEY is EMPTY"
+            exit 1
+          fi
+          echo "EC2_SSH_KEY is set, length ${#KEY}"
+
       - name: Run ~/deploy.sh on EC2
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
+          host: armquiz.duckdns.org
+          username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script_stop: true
